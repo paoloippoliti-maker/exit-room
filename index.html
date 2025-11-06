@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXIT — Accesso protetto</title>
+<style>
+  body {
+    margin: 0;
+    background: #0f1220;
+    color: #e9ecf1;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    backdrop-filter: blur(6px);
+    max-width: 360px;
+  }
+  h1 { margin-top: 0; }
+  input {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: #111;
+    color: #e9ecf1;
+    font-size: 16px;
+    width: 100%;
+  }
+  button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: #ffd86b;
+    color: #1c1200;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  #error { color: #ff8a80; margin-top: 10px; }
+  .hidden { display: none; }
+  .wrap{
+    width:min(1100px, 96vw);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:14px;
+    overflow:hidden;
+    background:#111;
+    box-shadow:0 20px 60px rgba(0,0,0,0.45);
+    position:relative;
+    display:none;
+  }
+  img{ width:100%; height:auto; display:block; cursor:pointer; }
+  .bar{ padding:10px 14px; font-size:14px; opacity:0.8; display:flex; gap:10px; align-items:center; justify-content:space-between; }
+  .btns{ display:flex; gap:8px; }
+  .ghost{ background:transparent; color:#e9ecf1; border:1px solid rgba(255,255,255,0.25); }
+  .primary{ background:#ffd86b; color:#1c1200; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="card" id="gate">
+    <h1>Accesso protetto</h1>
+    <p>Inserisci la password per attivare il portale EXIT.</p>
+    <input type="password" id="pw" placeholder="Password">
+    <button id="go">Accedi</button>
+    <div id="error"></div>
+  </div>
+
+  <div class="wrap" id="content">
+    <img id="scene" src="exit_neon.png" alt="EXIT — clicca per liberarti">
+    <div class="bar">
+      <div id="status">Clicca sull'immagine per mostrare <strong>LIBERI</strong>.</div>
+      <div class="btns">
+        <button class="primary" id="toggle">Mostra LIBERI</button>
+        <button class="ghost" id="open">Apri LIBERI in nuova scheda</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const PASSWORD = "879";
+  const EXIT_IMG = "exit_neon.png";
+  const LIBERI_IMG = "liberi.png";
+
+  const pw = document.getElementById('pw');
+  const go = document.getElementById('go');
+  const err = document.getElementById('error');
+  const gate = document.getElementById('gate');
+  const content = document.getElementById('content');
+
+  function unlock() {
+    if (pw.value.trim() === PASSWORD) {
+      gate.style.display = "none";
+      content.style.display = "block";
+    } else {
+      err.textContent = "Password errata! Riprova.";
+    }
+  }
+  go.addEventListener('click', unlock);
+  pw.addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+  const img = document.getElementById('scene');
+  const status = document.getElementById('status');
+  const toggle = document.getElementById('toggle');
+  const openBtn = document.getElementById('open');
+  let showingLiberi = false;
+
+  function showLiberi() {
+    img.src = LIBERI_IMG;
+    status.innerHTML = "Visualizzazione: <strong>LIBERI</strong>. Clicca per tornare a EXIT.";
+    toggle.textContent = "Torna a EXIT";
+    showingLiberi = true;
+  }
+  function showExit() {
+    img.src = EXIT_IMG;
+    status.innerHTML = "Clicca sull'immagine per mostrare <strong>LIBERI</strong>.";
+    toggle.textContent = "Mostra LIBERI";
+    showingLiberi = false;
+  }
+
+  img.addEventListener('click', () => showingLiberi ? showExit() : showLiberi());
+  toggle.addEventListener('click', () => showingLiberi ? showExit() : showLiberi());
+  openBtn.addEventListener('click', () => window.open(LIBERI_IMG, "_blank"));
+</script>
+</body>
+</html>
