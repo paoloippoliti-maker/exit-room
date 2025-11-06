@@ -1,1 +1,1 @@
-wxir labo
+exit labo
